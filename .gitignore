@@ -1,0 +1,42 @@
+# Local Android Studio, SDK and macOS files
+.idea/
+*.iml
+local.properties
+.DS_Store
+/captures/
+
+# Gradle, Kotlin and native build output, including the speech asset cache
+.gradle/
+.kotlin/
+build/
+.externalNativeBuild/
+.cxx/
+
+# Locally exported Android packages
+*.apk
+*.aab
+*.apks
+*.idsig
+/app/release/
+/app/debug/
+
+# Signing files and local credentials must never be committed.
+keystore.properties
+signing.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.pk8
+*.p8
+.env
+.env.*
+service-account*.json
+google-services.json
+
+# Raw model downloads. The pinned checksums, vocabulary, filter and data ZIP belong in Git.
+*.onnx
+*.onnx.data
+voices_*.npz

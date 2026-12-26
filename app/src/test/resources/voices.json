@@ -1,0 +1,174 @@
+{
+  "name": "Kitten TTS 2 Pico",
+  "family": "pico",
+  "sample_rate": 24000,
+  "phonemizer": "v1",
+  "voices": {
+    "en": [
+      {
+        "key": "eleanor",
+        "name": "Eleanor",
+        "description": "Somber historian (female)"
+      },
+      {
+        "key": "edith",
+        "name": "Edith",
+        "description": "Elderly grandmother soft (female)"
+      },
+      {
+        "key": "otis",
+        "name": "Otis",
+        "description": "Rumbling blues musician (male)"
+      },
+      {
+        "key": "frank",
+        "name": "Frank",
+        "description": "Grizzled war veteran gravelly (male)"
+      }
+    ],
+    "de": [
+      {
+        "key": "anna",
+        "name": "Anna",
+        "description": "Female 1"
+      },
+      {
+        "key": "mia",
+        "name": "Mia",
+        "description": "Female 2"
+      },
+      {
+        "key": "lukas",
+        "name": "Lukas",
+        "description": "Male 1"
+      },
+      {
+        "key": "paul",
+        "name": "Paul",
+        "description": "Male 2"
+      }
+    ],
+    "es": [
+      {
+        "key": "sofia",
+        "name": "Sofia",
+        "description": "Female 1"
+      },
+      {
+        "key": "elena",
+        "name": "Elena",
+        "description": "Female 2"
+      },
+      {
+        "key": "pablo",
+        "name": "Pablo",
+        "description": "Male 1"
+      },
+      {
+        "key": "mateo",
+        "name": "Mateo",
+        "description": "Male 2"
+      }
+    ],
+    "it": [
+      {
+        "key": "francesca",
+        "name": "Francesca",
+        "description": "Female 1"
+      },
+      {
+        "key": "alessandro",
+        "name": "Alessandro",
+        "description": "Male 1"
+      },
+      {
+        "key": "giorgio",
+        "name": "Giorgio",
+        "description": "Male 2"
+      },
+      {
+        "key": "davide",
+        "name": "Davide",
+        "description": "Male 3"
+      }
+    ],
+    "pt": [
+      {
+        "key": "juliana",
+        "name": "Juliana",
+        "description": "Female 1"
+      },
+      {
+        "key": "larissa",
+        "name": "Larissa",
+        "description": "Female 2"
+      },
+      {
+        "key": "gustavo",
+        "name": "Gustavo",
+        "description": "Male 1"
+      },
+      {
+        "key": "caio",
+        "name": "Caio",
+        "description": "Male 2"
+      }
+    ],
+    "ru": [
+      {
+        "key": "olga",
+        "name": "Olga",
+        "description": "Female 1"
+      },
+      {
+        "key": "tatiana",
+        "name": "Tatiana",
+        "description": "Female 2"
+      },
+      {
+        "key": "sergei",
+        "name": "Sergei",
+        "description": "Male 1"
+      },
+      {
+        "key": "alexei",
+        "name": "Alexei",
+        "description": "Male 2"
+      }
+    ],
+    "hi": [
+      {
+        "key": "priya",
+        "name": "Priya",
+        "description": "Female 1"
+      },
+      {
+        "key": "arjun",
+        "name": "Arjun",
+        "description": "Male 1"
+      }
+    ],
+    "fr": [
+      {
+        "key": "amelie",
+        "name": "Amelie",
+        "description": "Female 1"
+      },
+      {
+        "key": "lea",
+        "name": "Lea",
+        "description": "Female 2"
+      },
+      {
+        "key": "theo",
+        "name": "Theo",
+        "description": "Male 1"
+      },
+      {
+        "key": "baptiste",
+        "name": "Baptiste",
+        "description": "Male 2"
+      }
+    ]
+  }
+}

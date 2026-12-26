@@ -1,0 +1,40 @@
+NativeVoice speech components
+
+KittenML KittenTTS 2 Pico, Apache License 2.0
+https://huggingface.co/KittenML/kitten-tts-2-pico/tree/a5632deac7d92f6178db814d933eba746a97f2dc
+The ONNX INT4 graphs and vocabulary are unmodified. Voice packs have been
+unpacked into raw little-endian float32 tables for the supported token lengths.
+The Android implementation adapts the v1 phoneme mappings, inference and
+waveform processing from https://github.com/KittenML/KittenTTS.
+
+Misaki by Hexgrad, Apache License 2.0
+https://github.com/hexgrad/misaki/tree/fba1236595f2d2bf21d414ba6e57d25256afada3
+The en.tsv pronunciation table combines Misaki's American English dictionaries
+(default readings) with the CMU pronunciations supplied by KittenML.
+See Apache-2.0.txt and CMUdict.txt.
+
+ONNX Runtime by Microsoft, MIT License. See ONNX-Runtime.txt.
+
+AndroidX Media3 Common 1.11.2, Apache License 2.0. See Apache-2.0.txt.
+Sonic audio processor: Copyright (C) 2017 The Android Open Source Project
+and Copyright (C) 2010 Bill Cox, Sonic Library.
+https://github.com/androidx/media
+
+Optimaize language-detector 0.6, Apache License 2.0. See Apache-2.0.txt.
+https://github.com/optimaize/language-detector
+The language profiles, originally created by Nakatani Shuyo and contributors,
+are combined, case-folded and converted to compact character pair and
+trigram weights for offline language identification in language/profiles.bin.
+
+eSpeak NG 1.52.0 and the standalone IPA filter, GPL version 3 or later
+https://github.com/espeak-ng/espeak-ng/tree/1.52.0
+Copyright Jonathan Duddington, Reece H. Dunn and contributors.
+Supplied without warranty. See GPL-3.0.txt, UCD.txt and BSD-2-Clause.txt.
+The APK's assets/licenses/phonemizer directory contains the full upstream
+source archive, the filter source, CMake configuration and build script.
+Extract that directory and run with Android NDK r28c, CMake and make:
+  ANDROID_NDK_HOME=/path/to/ndk/28.2.13676358 sh build.sh ./out
+The filter is a separate command-line program. It reads one UTF-8 phrase
+per line from stdin and writes IPA to stdout. Its arguments are the data
+directory and voice name. Use the contents of the generated ZIP as its
+data directory.

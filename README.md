@@ -1,16 +1,18 @@
 # PocketAloud for Android
 
-Listen to articles, notes and e-books without sending the text to a server. PocketAloud runs on your Android device, even in airplane mode. All **30 voices in 8 languages** are included. No ads or account required.
+Select a paragraph in your browser, share it with PocketAloud and lock your screen. The app keeps reading, even in airplane mode. All **30 voices in 8 languages** run on your device. No account, ads or cloud speech service.
 
-**NativeVoice is now PocketAloud.** The screenshots below show the previous name. If Google Play or your Android menus still say **NativeVoice**, it's the same app.
-
-[**Get PocketAloud on Google Play**](https://play.google.com/store/apps/details?id=com.werkstattl.englisay2) · [User guide](docs/USAGE.md) · [Build from source](docs/BUILDING.md) · [Report a problem](https://github.com/Werkstattl/pocketaloud/issues)
+[**Get PocketAloud on Google Play**](https://play.google.com/store/apps/details?id=com.werkstattl.englisay2) · [Hear all 30 voices on pocketaloud.com](https://pocketaloud.com/#listen) · [Watch the 26-second trailer](https://www.youtube.com/watch?v=qldeh4Vk5ys)
 
 <p>
-  <img src="docs/images/reading.png" width="31%" alt="PocketAloud reading a passage offline, with playback and skip controls">
-  <img src="docs/images/setup.png" width="31%" alt="Voice and speed options with a shortcut to Android text-to-speech settings">
-  <img src="docs/images/voices.png" width="31%" alt="Choosing among the four US English voices">
+  <img src="docs/images/reading.png" width="32%" alt="PocketAloud reading a passage offline with pause and 15-second skip controls">
+  <img src="docs/images/voices.png" width="32%" alt="Choosing a US English voice: Eleanor, Edith, Otis or Frank">
+  <img src="docs/images/setup.png" width="32%" alt="Playback speed and the option to use PocketAloud in compatible e-book readers">
 </p>
+
+**Upgrading from NativeVoice?** Update the app without uninstalling it to keep your history, favorites, settings and Premium purchases.
+
+[User guide](docs/USAGE.md) · [Build from source](docs/BUILDING.md) · [Report a problem](https://github.com/Werkstattl/pocketaloud/issues)
 
 ## Try it
 

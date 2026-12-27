@@ -26,7 +26,7 @@
     <string name="voice">Голос</string>
     <string name="speed">Скорость</string>
     <string name="system_tts_settings">В других приложениях (бета)</string>
-    <string name="system_tts_hint">В настройках синтеза речи Android выберите NativeVoice как предпочитаемый синтезатор. Озвученные таким способом тексты не попадают в историю NativeVoice.</string>
+    <string name="system_tts_hint">В настройках синтеза речи Android выберите PocketAloud как предпочитаемый синтезатор. Озвученные таким способом тексты не попадают в историю PocketAloud.</string>
     <string name="system_tts_manual">Найдите «Синтез речи» в настройках Android.</string>
     <string name="generate">Прочитать вслух</string>
     <string name="playback_channel">Чтение вслух</string>
@@ -58,9 +58,9 @@
     <string name="share_error">Не удалось поделиться записью. Проверьте свободное место и повторите попытку.</string>
     <string name="saved_wav">Сохранено в Downloads/%1$s</string>
     <string name="save_error">Не удалось сохранить файл. Проверьте свободное место и повторите попытку.</string>
-    <string name="read_selection">Прочитать в NativeVoice</string>
+    <string name="read_selection">Прочитать в PocketAloud</string>
     <string name="only_link">Получена только ссылка</string>
-    <string name="link_help">NativeVoice работает без интернета и не открывает сайты. Выделите текст в браузере, нажмите «Поделиться» и выберите NativeVoice. Текущий текст останется без изменений.</string>
+    <string name="link_help">PocketAloud работает без интернета и не открывает сайты. Выделите текст в браузере, нажмите «Поделиться» и выберите PocketAloud. Текущий текст останется без изменений.</string>
     <string name="library">История и избранное</string>
     <string name="history">История</string>
     <string name="favorites">Избранное</string>
@@ -100,12 +100,12 @@
     <string name="lifetime_description">Один платёж за бессрочный доступ к Premium. Без подписки.</string>
     <string name="best_value">Выгодно</string>
     <string name="not_now">Позже</string>
-    <string name="about">О NativeVoice · %1$s</string>
+    <string name="about">О PocketAloud · %1$s</string>
     <string name="terms">Условия использования</string>
     <string name="privacy">Политика конфиденциальности</string>
     <string name="model_card">Описание модели KittenTTS 2 Pico</string>
     <string name="terms_title">Условия использования и сведения об ИИ</string>
-    <string name="disclosure">NativeVoice использует KittenTTS 2 Pico INT4 для синтеза речи на вашем устройстве.</string>
+    <string name="disclosure">PocketAloud использует KittenTTS 2 Pico INT4 для синтеза речи на вашем устройстве.</string>
     <string name="library_disclosure">История и избранное остаются на устройстве. В разделе «История и избранное» можно отключить или очистить историю.</string>
     <string name="usage_rules">Запрещено использовать приложение или его результаты для нарушения закона, выдачи себя за другого человека, обмана или создания вредного, ложного или вводящего в заблуждение контента.</string>
     <string name="advice_rules">Запрещено давать медицинские, юридические или правоохранительные рекомендации, эксплуатировать людей или защищённые группы либо причинять им вред.</string>

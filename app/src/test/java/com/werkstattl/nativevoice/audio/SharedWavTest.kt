@@ -26,6 +26,7 @@ class SharedWavTest {
             val first = audio.writeSharedWav(folder.root, rate, tempo)
             val next = audio.writeSharedWav(folder.root, rate, SpeechTempo())
             assertEquals(folder.root.resolve("shared_wav"), first.parentFile)
+            assertTrue(first.name.startsWith("PocketAloud-"))
             assertEquals("wav", first.extension)
             assertNotEquals(first, next)
             assertArrayEquals(expected.toByteArray(), first.readBytes())

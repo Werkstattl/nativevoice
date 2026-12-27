@@ -26,7 +26,7 @@
     <string name="voice">आवाज़</string>
     <string name="speed">गति</string>
     <string name="system_tts_settings">दूसरे ऐप्लिकेशन में इस्तेमाल करें (बीटा)</string>
-    <string name="system_tts_hint">Android की टेक्स्ट-टू-स्पीच सेटिंग में NativeVoice को अपना पसंदीदा इंजन चुनें। इस तरह पढ़ा गया टेक्स्ट NativeVoice के इतिहास में नहीं दिखता।</string>
+    <string name="system_tts_hint">Android की टेक्स्ट-टू-स्पीच सेटिंग में PocketAloud को अपना पसंदीदा इंजन चुनें। इस तरह पढ़ा गया टेक्स्ट PocketAloud के इतिहास में नहीं दिखता।</string>
     <string name="system_tts_manual">Android की सेटिंग में “टेक्स्ट-टू-स्पीच” खोजें।</string>
     <string name="generate">ज़ोर से पढ़ें</string>
     <string name="playback_channel">ज़ोर से पढ़ना</string>
@@ -58,9 +58,9 @@
     <string name="share_error">ऑडियो शेयर नहीं हो सका। खाली जगह की जाँच करें और फिर से कोशिश करें।</string>
     <string name="saved_wav">Downloads/%1$s में सेव किया गया</string>
     <string name="save_error">फ़ाइल सेव नहीं हुई। खाली जगह जाँचकर फिर कोशिश करें।</string>
-    <string name="read_selection">NativeVoice से पढ़ें</string>
+    <string name="read_selection">PocketAloud से पढ़ें</string>
     <string name="only_link">सिर्फ़ लिंक शेयर हुआ है</string>
-    <string name="link_help">NativeVoice ऑफ़लाइन काम करता है और वेब पेज नहीं खोलता। ब्राउज़र में टेक्स्ट चुनें, शेयर करें पर टैप करें और NativeVoice चुनें। आपका मौजूदा टेक्स्ट वैसा ही रहेगा।</string>
+    <string name="link_help">PocketAloud ऑफ़लाइन काम करता है और वेब पेज नहीं खोलता। ब्राउज़र में टेक्स्ट चुनें, शेयर करें पर टैप करें और PocketAloud चुनें। आपका मौजूदा टेक्स्ट वैसा ही रहेगा।</string>
     <string name="library">इतिहास और पसंदीदा</string>
     <string name="history">इतिहास</string>
     <string name="favorites">पसंदीदा</string>
@@ -100,12 +100,12 @@
     <string name="lifetime_description">एक बार भुगतान करें और हमेशा Premium इस्तेमाल करें। सदस्यता की ज़रूरत नहीं।</string>
     <string name="best_value">सबसे किफ़ायती</string>
     <string name="not_now">अभी नहीं</string>
-    <string name="about">NativeVoice के बारे में · %1$s</string>
+    <string name="about">PocketAloud के बारे में · %1$s</string>
     <string name="terms">इस्तेमाल की शर्तें</string>
     <string name="privacy">निजता नीति</string>
     <string name="model_card">KittenTTS 2 Pico मॉडल की जानकारी</string>
     <string name="terms_title">इस्तेमाल की शर्तें और एआई की जानकारी</string>
-    <string name="disclosure">NativeVoice आपके डिवाइस पर कृत्रिम आवाज़ बनाने के लिए KittenTTS 2 Pico INT4 का इस्तेमाल करता है।</string>
+    <string name="disclosure">PocketAloud आपके डिवाइस पर कृत्रिम आवाज़ बनाने के लिए KittenTTS 2 Pico INT4 का इस्तेमाल करता है।</string>
     <string name="library_disclosure">इतिहास और पसंदीदा इसी डिवाइस पर रहते हैं। इतिहास बंद करने या मिटाने के लिए इतिहास और पसंदीदा खोलें।</string>
     <string name="usage_rules">ऐप या उससे बनी सामग्री का इस्तेमाल कानून तोड़ने, किसी और की पहचान अपनाने, धोखा देने या हानिकारक, झूठी या भ्रामक सामग्री बनाने के लिए नहीं कर सकते।</string>
     <string name="advice_rules">चिकित्सा, कानून या कानून लागू करने से जुड़ी सलाह देना और किसी व्यक्ति या संरक्षित समूह का शोषण करना या उसे नुकसान पहुँचाना मना है।</string>

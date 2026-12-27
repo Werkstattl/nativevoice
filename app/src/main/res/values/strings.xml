@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">NativeVoice</string>
+    <string name="app_name" translatable="false">PocketAloud</string>
     <string name="premium_lifetime_product_id" translatable="false">lifetime</string>
     <string name="premium_subscription_product_id" translatable="false">premium</string>
     <string name="premium_subscription_base_plan_id" translatable="false">premium-monthly</string>
@@ -30,7 +30,7 @@
     <string name="voice">Voice</string>
     <string name="speed">Speed</string>
     <string name="system_tts_settings">Use in other apps (beta)</string>
-    <string name="system_tts_hint">In Android’s text-to-speech settings, choose NativeVoice as your preferred engine. Text read this way stays out of NativeVoice history.</string>
+    <string name="system_tts_hint">In Android’s text-to-speech settings, choose PocketAloud as your preferred engine. Text read this way stays out of PocketAloud history.</string>
     <string name="system_tts_manual">Search Android settings for “Text-to-speech”.</string>
     <string name="generate">Generate Speech</string>
     <string name="playback_channel">Speech playback</string>
@@ -62,9 +62,9 @@
     <string name="share_error">Couldn’t share the recording. Check available storage and try again.</string>
     <string name="saved_wav">Saved to Downloads/%1$s</string>
     <string name="save_error">Couldn’t save the file. Check available storage and try again.</string>
-    <string name="read_selection">Read with NativeVoice</string>
+    <string name="read_selection">Read with PocketAloud</string>
     <string name="only_link">Only a link was shared</string>
-    <string name="link_help">NativeVoice works offline and doesn’t open web pages. Select the passage in your browser, tap Share and choose NativeVoice. Your current text stays as it is.</string>
+    <string name="link_help">PocketAloud works offline and doesn’t open web pages. Select the passage in your browser, tap Share and choose PocketAloud. Your current text stays as it is.</string>
     <string name="library">History &amp; favorites</string>
     <string name="history">History</string>
     <string name="favorites">Favorites</string>
@@ -104,12 +104,12 @@
     <string name="lifetime_description">Pay once, keep Premium forever. No subscription.</string>
     <string name="best_value">Best value</string>
     <string name="not_now">Not now</string>
-    <string name="about">About NativeVoice · %1$s</string>
+    <string name="about">About PocketAloud · %1$s</string>
     <string name="terms">Terms of Use</string>
     <string name="privacy">Privacy Policy</string>
     <string name="model_card">KittenTTS 2 Pico model card</string>
     <string name="terms_title">Terms of Use &amp; AI Disclosure</string>
-    <string name="disclosure">NativeVoice uses KittenTTS 2 Pico INT4 to generate synthetic speech on your device.</string>
+    <string name="disclosure">PocketAloud uses KittenTTS 2 Pico INT4 to generate synthetic speech on your device.</string>
     <string name="library_disclosure">Your history and favorites stay on this device. Open History &amp; favorites to turn off or clear history.</string>
     <string name="usage_rules">You may not use the app or its output to break the law, impersonate someone, deceive others or create harmful, false or misleading content.</string>
     <string name="advice_rules">You may not provide medical, legal or law-enforcement advice or exploit or harm individuals or protected groups.</string>

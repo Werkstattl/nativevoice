@@ -26,7 +26,7 @@
     <string name="voice">Voz</string>
     <string name="speed">Velocidade</string>
     <string name="system_tts_settings">Usar em outros apps (beta)</string>
-    <string name="system_tts_hint">Nas configurações de conversão de texto em voz do Android, escolha o NativeVoice como mecanismo preferido. Os textos lidos assim não aparecem no histórico do NativeVoice.</string>
+    <string name="system_tts_hint">Nas configurações de conversão de texto em voz do Android, escolha o PocketAloud como mecanismo preferido. Os textos lidos assim não aparecem no histórico do PocketAloud.</string>
     <string name="system_tts_manual">Busque “Texto em voz” nas configurações do Android.</string>
     <string name="generate">Ler em voz alta</string>
     <string name="playback_channel">Leitura em voz alta</string>
@@ -58,9 +58,9 @@
     <string name="share_error">Não foi possível compartilhar o áudio. Verifique o espaço disponível e tente de novo.</string>
     <string name="saved_wav">Salvo em Downloads/%1$s</string>
     <string name="save_error">Não foi possível salvar. Confira o espaço livre e tente novamente.</string>
-    <string name="read_selection">Ler com o NativeVoice</string>
+    <string name="read_selection">Ler com o PocketAloud</string>
     <string name="only_link">Só um link foi compartilhado</string>
-    <string name="link_help">O NativeVoice funciona offline e não abre páginas da internet. Selecione o texto no navegador, toque em Compartilhar e escolha NativeVoice. Seu texto atual será mantido.</string>
+    <string name="link_help">O PocketAloud funciona offline e não abre páginas da internet. Selecione o texto no navegador, toque em Compartilhar e escolha PocketAloud. Seu texto atual será mantido.</string>
     <string name="library">Histórico e favoritos</string>
     <string name="history">Histórico</string>
     <string name="favorites">Favoritos</string>
@@ -100,12 +100,12 @@
     <string name="lifetime_description">Pague uma vez e use o Premium para sempre. Sem assinatura.</string>
     <string name="best_value">Melhor oferta</string>
     <string name="not_now">Agora não</string>
-    <string name="about">Sobre o NativeVoice · %1$s</string>
+    <string name="about">Sobre o PocketAloud · %1$s</string>
     <string name="terms">Termos de uso</string>
     <string name="privacy">Política de privacidade</string>
     <string name="model_card">Ficha do modelo KittenTTS 2 Pico</string>
     <string name="terms_title">Termos de uso e aviso sobre IA</string>
-    <string name="disclosure">O NativeVoice usa o KittenTTS 2 Pico INT4 para gerar voz sintética no seu dispositivo.</string>
+    <string name="disclosure">O PocketAloud usa o KittenTTS 2 Pico INT4 para gerar voz sintética no seu dispositivo.</string>
     <string name="library_disclosure">Seu histórico e seus favoritos ficam neste dispositivo. Abra Histórico e favoritos para desativar ou limpar o histórico.</string>
     <string name="usage_rules">Não use o app nem seus resultados para infringir a lei, se passar por alguém, enganar outras pessoas ou criar conteúdo nocivo, falso ou enganoso.</string>
     <string name="advice_rules">Não dê orientações médicas, jurídicas ou policiais, nem explore ou prejudique indivíduos ou grupos protegidos.</string>

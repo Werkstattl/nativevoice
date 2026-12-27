@@ -1325,7 +1325,12 @@ fun NativeVoiceInfoDialog(
 
     AlertDialog(
         onDismissRequest = { if (!firstStart) onDismiss() },
-        title = { Text(if (firstStart) stringResource(R.string.terms_title) else "NativeVoice ${BuildConfig.VERSION_NAME}") },
+        title = {
+            Text(
+                if (firstStart) stringResource(R.string.terms_title)
+                else "${stringResource(R.string.app_name)} ${BuildConfig.VERSION_NAME}"
+            )
+        },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),

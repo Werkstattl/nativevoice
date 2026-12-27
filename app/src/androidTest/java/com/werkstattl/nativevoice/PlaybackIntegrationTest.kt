@@ -99,7 +99,7 @@ class PlaybackIntegrationTest {
             fun controller(): MediaController? =
                 sessionManager.getActiveSessions(null).find { it.packageName == context.packageName }
             val player = requireNotNull(controller())
-            assertEquals("NativeVoice", requireNotNull(player.metadata).getString(MediaMetadata.METADATA_KEY_TITLE))
+            assertEquals("PocketAloud", requireNotNull(player.metadata).getString(MediaMetadata.METADATA_KEY_TITLE))
             assertFalse(requireNotNull(player.metadata).description.toString().contains("Sonne"))
             val transport = player.transportControls
             transport.pause()

@@ -4,7 +4,7 @@ Listen to articles, notes and e-books without sending the text to a server. Pock
 
 **NativeVoice is now PocketAloud.** The screenshots below show the previous name. If Google Play or your Android menus still say **NativeVoice**, it's the same app.
 
-[**Get PocketAloud on Google Play**](https://play.google.com/store/apps/details?id=com.werkstattl.englisay2) · [User guide](docs/USAGE.md) · [Build from source](docs/BUILDING.md) · [Report a problem](https://github.com/Werkstattl/nativevoice/issues)
+[**Get PocketAloud on Google Play**](https://play.google.com/store/apps/details?id=com.werkstattl.englisay2) · [User guide](docs/USAGE.md) · [Build from source](docs/BUILDING.md) · [Report a problem](https://github.com/Werkstattl/pocketaloud/issues)
 
 <p>
   <img src="docs/images/reading.png" width="31%" alt="PocketAloud reading a passage offline, with playback and skip controls">
@@ -33,8 +33,8 @@ Speech synthesis and language detection happen on the device. PocketAloud saves 
 Use JDK 21, Android SDK Platform 37.0 and Build-Tools 37.0.0. Set `ANDROID_HOME` or set `sdk.dir` in `local.properties`. No release credentials are needed.
 
 ```sh
-git clone https://github.com/Werkstattl/nativevoice.git
-cd nativevoice
+git clone https://github.com/Werkstattl/pocketaloud.git
+cd pocketaloud
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 

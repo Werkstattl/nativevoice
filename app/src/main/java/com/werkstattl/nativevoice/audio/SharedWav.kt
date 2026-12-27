@@ -20,7 +20,7 @@ internal fun SpeechAudio.writeSharedWav(cacheDir: File, sampleRate: Int, tempo: 
     pruneSharedWavs(cacheDir)
     val directory = cacheDir.resolve(SHARE_DIR)
     check(directory.mkdirs() || directory.isDirectory)
-    val file = File.createTempFile("NativeVoice-", ".wav", directory)
+    val file = File.createTempFile("PocketAloud-", ".wav", directory)
     try {
         file.outputStream().use { writeWav(it, sampleRate, tempo) }
         check(file.isFile) { "Android reclaimed the shared WAV" }

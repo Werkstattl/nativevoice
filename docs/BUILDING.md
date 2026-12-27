@@ -32,7 +32,7 @@ Use a dedicated ARM device or emulator set to English for instrumentation tests.
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-[SystemReaderTest](../app/src/androidTest/java/com/werkstattl/nativevoice/system/SystemReaderTest.kt) explicitly selects this package, checks the voice catalog and exercises an Android client writing a temporary WAV without changing the system default. Also test a real reader offline: start a chapter, change voices and speed, skip during preparation, stop and resume, and check that NativeVoice's draft and library have not changed.
+[SystemReaderTest](../app/src/androidTest/java/com/werkstattl/nativevoice/system/SystemReaderTest.kt) explicitly selects this package, checks the voice catalog and exercises an Android client writing a temporary WAV without changing the system default. Also test a real reader offline: start a chapter, change voices and speed, skip during preparation, stop and resume, and check that PocketAloud's draft and library have not changed.
 
 The tests cover all voices, localized examples, language switching, long text, speed, pronunciation, signal levels, playback state and WAV files. Sharing tests check that playback starts before the full text is ready, that pause and seek survive activity recreation and that cancellation or replacement drops incomplete audio. Additional tests exercise system media controls with the screen activity stopped, audio focus interruptions, link-only shares, history retention and favorite replay. On Android 10 and newer the export test writes and removes a uniquely named WAV in Downloads.
 

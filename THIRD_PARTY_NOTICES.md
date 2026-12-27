@@ -1,10 +1,10 @@
 # Third-party notices
 
-These notices describe the components used by NativeVoice. Each license applies to its respective component.
+These notices describe the components used by PocketAloud (formerly NativeVoice). Each license applies to its respective component.
 
 ## Android app origins
 
-NativeVoice started from [Supertonic TTS for Android by SUP3RMASS1VE (v3.1.2)](https://github.com/SUP3RMASS1VE/SuperTonic-TTS-Andriod/tree/v3.1.2#license). Its README licenses the **app code** under MIT. See also [Supertone's original example code license](https://github.com/supertone-oss-archive/supertonic/blob/main/LICENSE). NativeVoice has since replaced the speech engine and changed the player, user interface and Android integrations. This tree does **not** distribute Supertonic model weights.
+PocketAloud started from [Supertonic TTS for Android by SUP3RMASS1VE (v3.1.2)](https://github.com/SUP3RMASS1VE/SuperTonic-TTS-Andriod/tree/v3.1.2#license). Its README licenses the **app code** under MIT. See also [Supertone's original example code license](https://github.com/supertone-oss-archive/supertonic/blob/main/LICENSE). PocketAloud has since replaced the speech engine and changed the player, user interface and Android integrations. This tree does **not** distribute Supertonic model weights.
 
 [MIT copyright and permission notice](app/src/main/assets/licenses/Android-app-origins.txt) (also included in the app).
 

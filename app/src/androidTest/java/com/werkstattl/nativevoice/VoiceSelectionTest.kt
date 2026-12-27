@@ -121,9 +121,10 @@ class VoiceSelectionTest {
         compose.setContent {
             NativeVoiceTheme { TTSScreen() }
         }
-        compose.onNodeWithText("About NativeVoice · ${BuildConfig.VERSION_NAME}")
+        compose.onNodeWithText("PocketAloud").assertExists()
+        compose.onNodeWithText("About PocketAloud · ${BuildConfig.VERSION_NAME}")
             .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithText("NativeVoice ${BuildConfig.VERSION_NAME}").assertExists()
+        compose.onNodeWithText("PocketAloud ${BuildConfig.VERSION_NAME}").assertExists()
         compose.onNodeWithText("KittenTTS 2 Pico INT4", substring = true).assertExists()
         compose.onNodeWithText("Terms of Use", substring = true).assertExists()
         compose.onNodeWithText("Privacy Policy", substring = true).assertExists()

@@ -26,7 +26,7 @@
     <string name="voice">Stimme</string>
     <string name="speed">Tempo</string>
     <string name="system_tts_settings">In anderen Apps nutzen (Beta)</string>
-    <string name="system_tts_hint">Wähle in den Android-Einstellungen für die Sprachausgabe NativeVoice als bevorzugte Engine. So vorgelesene Texte erscheinen nicht im NativeVoice-Verlauf.</string>
+    <string name="system_tts_hint">Wähle in den Android-Einstellungen für die Sprachausgabe PocketAloud als bevorzugte Engine. So vorgelesene Texte erscheinen nicht im PocketAloud-Verlauf.</string>
     <string name="system_tts_manual">Suche in den Android-Einstellungen nach „Sprachausgabe“.</string>
     <string name="generate">Vorlesen</string>
     <string name="playback_channel">Vorlesen</string>
@@ -58,9 +58,9 @@
     <string name="share_error">Teilen fehlgeschlagen. Prüfe den freien Speicher und versuche es erneut.</string>
     <string name="saved_wav">Gespeichert unter Downloads/%1$s</string>
     <string name="save_error">Speichern fehlgeschlagen. Prüfe den freien Speicher und versuche es erneut.</string>
-    <string name="read_selection">Mit NativeVoice vorlesen</string>
+    <string name="read_selection">Mit PocketAloud vorlesen</string>
     <string name="only_link">Nur ein Link geteilt</string>
-    <string name="link_help">NativeVoice arbeitet offline und öffnet keine Webseiten. Markiere im Browser den gewünschten Text, tippe auf Teilen und wähle NativeVoice. Dein aktueller Text bleibt erhalten.</string>
+    <string name="link_help">PocketAloud arbeitet offline und öffnet keine Webseiten. Markiere im Browser den gewünschten Text, tippe auf Teilen und wähle PocketAloud. Dein aktueller Text bleibt erhalten.</string>
     <string name="library">Verlauf &amp; Favoriten</string>
     <string name="history">Verlauf</string>
     <string name="favorites">Favoriten</string>
@@ -100,12 +100,12 @@
     <string name="lifetime_description">Einmal bezahlen und Premium dauerhaft nutzen. Ohne Abo.</string>
     <string name="best_value">Bester Preis</string>
     <string name="not_now">Später</string>
-    <string name="about">Über NativeVoice · %1$s</string>
+    <string name="about">Über PocketAloud · %1$s</string>
     <string name="terms">Nutzungsbedingungen</string>
     <string name="privacy">Datenschutzerklärung</string>
     <string name="model_card">Modellbeschreibung von KittenTTS 2 Pico</string>
     <string name="terms_title">Nutzungsbedingungen und KI-Hinweis</string>
-    <string name="disclosure">NativeVoice erzeugt mit KittenTTS 2 Pico INT4 künstliche Sprache auf deinem Gerät.</string>
+    <string name="disclosure">PocketAloud erzeugt mit KittenTTS 2 Pico INT4 künstliche Sprache auf deinem Gerät.</string>
     <string name="library_disclosure">Verlauf und Favoriten bleiben auf diesem Gerät. Unter „Verlauf &amp; Favoriten“ kannst du den Verlauf abschalten oder leeren.</string>
     <string name="usage_rules">Du darfst die App und ihre Ausgaben weder für Rechtsverstöße, Identitätsmissbrauch oder Täuschung noch für schädliche, falsche oder irreführende Inhalte verwenden.</string>
     <string name="advice_rules">Du darfst keine medizinischen, rechtlichen oder polizeilichen Ratschläge erteilen und weder Einzelpersonen noch geschützte Gruppen ausnutzen oder schädigen.</string>

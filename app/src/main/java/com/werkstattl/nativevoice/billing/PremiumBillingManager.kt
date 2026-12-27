@@ -1,3 +1,4 @@
+// AGPL-3.0-only with the Google Play permission in app/src/main/assets/licenses/NativeVoice.txt.
 package com.werkstattl.nativevoice.billing
 
 import android.app.Activity

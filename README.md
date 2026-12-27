@@ -40,7 +40,12 @@ The first build downloads and verifies [pinned speech assets](gradle/speech-asse
 
 - [Build instructions, device tests and native filter rebuild](docs/BUILDING.md)
 - [How the speech pipeline works](docs/SPEECH.md) — KittenTTS 2 Pico INT4, ONNX Runtime and eSpeak NG
-- [Third-party notices and licenses](THIRD_PARTY_NOTICES.md)
+
+## License
+
+NativeVoice's application code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). The [section 7 permission](app/src/main/assets/licenses/NativeVoice.txt) allows linking and distributing the app with Google Play Billing and In-App Review, including the Google dependencies required for those two integrations. It does not waive the source code obligations for NativeVoice itself.
+
+The speech models, voices, standalone pronunciation tool and other [third-party components](THIRD_PARTY_NOTICES.md) retain their own licenses.
 
 ## Feedback
 

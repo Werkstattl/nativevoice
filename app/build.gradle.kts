@@ -91,6 +91,7 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.datastore.preferences)
+    // AGPL section 7 permission for these two SDKs: app/src/main/assets/licenses/NativeVoice.txt.
     implementation(libs.play.billing)
     implementation(libs.play.review)
     testImplementation(libs.junit)

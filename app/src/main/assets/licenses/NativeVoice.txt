@@ -1,0 +1,40 @@
+NativeVoice for Android
+Copyright (C) 2026 NativeVoice contributors
+Source: https://github.com/Werkstattl/nativevoice
+
+Except where otherwise noted, the NativeVoice application code is free
+software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software
+Foundation, version 3 only (AGPL-3.0-only).
+
+NativeVoice is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License
+for more details. A copy is provided in LICENSE in the source repository
+and in assets/licenses/AGPL-3.0.txt in the app. It is also available at
+https://www.gnu.org/licenses/agpl-3.0.html.
+
+Additional permission under GNU AGPL version 3, section 7
+---------------------------------------------------------
+The licensors of the NativeVoice application code grant you additional
+permission to link or combine that code, including modified versions, with
+one or both of the following libraries distributed by Google and to convey
+the resulting work:
+
+  - Google Play Billing Library (com.android.billingclient:billing)
+  - Google Play In-App Review Library (com.google.android.play:review)
+
+This permission covers Google's required transitive dependencies only to
+the extent needed to use those libraries for Google Play billing or in-app
+reviews. It does not cover independent use of those dependencies or any
+other integrations.
+
+You need not supply the source of the Google components covered by this
+permission as part of the Corresponding Source of NativeVoice. All other
+AGPL obligations remain in effect, including the obligation to provide the
+Corresponding Source of the covered application code when required and the
+network interaction requirements of section 13.
+
+This permission grants no rights in Google's software. The Google libraries,
+third-party code, models, voice packs and other separately licensed components
+remain subject to their own terms. See the notices in assets/licenses/.

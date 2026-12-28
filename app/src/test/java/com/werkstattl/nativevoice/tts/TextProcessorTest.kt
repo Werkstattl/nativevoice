@@ -14,6 +14,28 @@ class TextProcessorTest {
     }
 
     @Test
+    fun separatesHeadingsAndParagraphsBeforeFoldingWhitespace() {
+        val text = "\nKapitel eins\r\nU\u0308ber\tden Bergen.\n \nNeuer Absatz\rEnde\n"
+        assertEquals(listOf("Kapitel eins", "Über den Bergen.", "Neuer Absatz", "Ende"),
+            TextProcessor.sections(text))
+        assertEquals(listOf("Kapitel eins", "U\u0308ber\tden Bergen.", "Neuer Absatz", "Ende"),
+            TextProcessor.sourceRanges(text).map(text::substring))
+    }
+
+    @Test
+    fun countsOnlyBreaksBeforeSpokenSectionsAndCapsLongRuns() {
+        val text = "\n\nErster Satz. Zweiter Satz.\r\nTitel\n \t\nText\r\r\r\rEnde\u2028Zeile\u2029Absatz\n"
+        val plan = TextProcessor.plan(text)
+        assertEquals(listOf(0, 0, 1, 2, 3, 1, 2), plan.map { it.breaksBefore })
+        assertEquals(plan.map { it.text }, TextProcessor.sourceRanges(text).map(text::substring))
+        val long = TextProcessor.plan("Titel\n\n" + "Wort ".repeat(150))
+        assertTrue(long.size > 2)
+        assertEquals(2, long[1].breaksBefore)
+        assertTrue(long.drop(2).all { it.breaksBefore == 0 })
+        assertThrows(IllegalArgumentException::class.java) { TextProcessor.sections("\n … \n !!! \n") }
+    }
+
+    @Test
     fun foldsTiedPhonesAndLanguageSwitches() {
         assertEquals("ʦIʧ", TextProcessor.fold("t^sa^ɪt^ʃ", TTSLanguage.GERMAN))
         assertEquals("ʤˈO", TextProcessor.fold("d^ʒˈo^ʊ", TTSLanguage.ENGLISH))
@@ -74,6 +96,27 @@ class TextProcessorTest {
         assertEquals(words.trim(), sections.joinToString(" "))
         assertEquals(listOf("Hallo!"), TextProcessor.sections("Hallo!"))
         assertThrows(IllegalArgumentException::class.java) { TextProcessor.sections(" … !!! ") }
+    }
+
+    @Test
+    fun lineEdgesKeepQuietConsonantsAndLeaveOrdinaryBatchesAlone() {
+        val samples = FloatArray(24_000) { 0.001f }
+        samples[8000] = 0.75f
+        samples[8500] = -0.5f
+        assertSame(samples, PicoAudio.lineEdges(samples, false, false).samples)
+        val trimmed = PicoAudio.lineEdges(samples, true, true)
+        assertEquals(1440, trimmed.lead)
+        assertEquals(1440, trimmed.tail)
+        assertEquals(1440 + 501 + 1440, trimmed.samples.size)
+        assertEquals(0f, trimmed.samples.first(), 0f)
+        assertEquals(0f, trimmed.samples.last(), 0f)
+        assertEquals(0.001f, trimmed.samples[1300], 0f)
+        assertEquals(0.75f, trimmed.samples[1440], 0f)
+        assertEquals(-0.5f, trimmed.samples[1940], 0f)
+        val short = floatArrayOf(0f, 0.2f, 0f)
+        assertEquals(PicoAudio.Batch(short, 1, 0), PicoAudio.lineEdges(short, true, false))
+        val quiet = FloatArray(5000) { 0.001f }
+        assertSame(quiet, PicoAudio.lineEdges(quiet, true, true).samples)
     }
 
     @Test

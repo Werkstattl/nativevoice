@@ -36,7 +36,7 @@ class KittenTTSTest {
                 val text = prompts.getValue(language.code)
                 for (voice in language.voices) {
                     lateinit var audio: FloatArray
-                    engine.generateSpeech(text, language, voice, 1f) { samples, ready, total ->
+                    engine.generateSpeech(text, language, voice, 1f) { samples, ready, total, _ ->
                         assertEquals(1, total)
                         assertEquals(1, ready)
                         audio = samples
@@ -77,13 +77,33 @@ class KittenTTSTest {
     }
 
     @Test
+    fun passesThePauseBeforeEachSpokenLineToTheRecording() = runBlocking {
+        val text = "\nEin Morgen am See\r\nDie Sonne scheint.\n\nEin Boot.\n\n\n\nStille.\n"
+        KittenTTS(context).use { engine ->
+            SpeechAudio(context.cacheDir).use { recording ->
+                val gaps = mutableListOf<Int>()
+                var previousEnd = 0
+                engine.generateSpeech(text, TTSLanguage.GERMAN, "Anna", 1f) { samples, ready, total, gap ->
+                    val start = recording.size + gap
+                    recording.append(samples, last = ready == total, gapBefore = gap)
+                    val first = samples.indexOfFirst { abs(it) >= 0.003f }
+                    val last = samples.indexOfLast { abs(it) >= 0.003f }
+                    gaps.add(if (ready == 1) 0 else start + first - previousEnd)
+                    previousEnd = start + last + 1
+                }
+                assertEquals(listOf(0, 6000, 12000, 18000), gaps)
+            }
+        }
+    }
+
+    @Test
     fun modelHonoursSpeedAndLongText() = runBlocking {
         KittenTTS(context).use { engine ->
             val sentence = "Heute scheint die Sonne über den Bergen. "
             suspend fun speak(text: String, speed: Float): List<Int> {
                 val lengths = mutableListOf<Int>()
                 val expected = TextProcessor.sections(text).size
-                engine.generateSpeech(text, TTSLanguage.GERMAN, "Paul", speed) { samples, ready, total ->
+                engine.generateSpeech(text, TTSLanguage.GERMAN, "Paul", speed) { samples, ready, total, _ ->
                     lengths.add(samples.size)
                     assertEquals(lengths.size, ready)
                     assertEquals(expected, total)

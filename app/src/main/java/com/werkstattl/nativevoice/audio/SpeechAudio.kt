@@ -29,9 +29,10 @@ class SpeechAudio internal constructor(cacheDir: File) : Closeable {
     val size: Int get() = extent.value.size
     internal val complete: Boolean get() = extent.value.complete
 
-    internal fun append(samples: FloatArray, last: Boolean) {
+    internal fun append(samples: FloatArray, last: Boolean, gapBefore: Int = PicoAudio.GAP) {
         check(!complete && samples.isNotEmpty())
-        val gap = if (size == 0) 0 else PicoAudio.GAP
+        require(gapBefore >= 0)
+        val gap = if (size == 0) 0 else gapBefore
         val newSize = size.toLong() + gap + samples.size
         check(newSize <= Int.MAX_VALUE) { "Recording too long" }
 

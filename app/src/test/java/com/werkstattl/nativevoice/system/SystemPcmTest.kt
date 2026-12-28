@@ -59,6 +59,24 @@ class SystemPcmTest {
     }
 
     @Test
+    fun paragraphPauseMovesTheMarkerOnceEvenWhenTheSectionHasTwoBatches() = runBlocking {
+        val text = "Titel\r\n\r\nText"
+        val samples = FloatArray(PicoAudio.SAMPLE_RATE) { 0.25f }
+        for (speed in listOf(0.5f, 1f, 2f, 2.5f)) {
+            val sink = Sink(101)
+            val tempo = SpeechTempo(speed)
+            val pcm = SystemPcm(sink, tempo, TextProcessor.sourceRanges(text))
+            val breaks = TextProcessor.plan(text).last().breaksBefore
+            pcm.append(samples, 1, 2, 0)
+            pcm.append(samples, 1, 2, PicoAudio.gapFrames(breaks, tempo.modelSpeed))
+            pcm.append(samples, 2, 2, PicoAudio.GAP)
+            val next = tempo.playbackFrames(samples.size) + (12_000 / speed).toInt()
+            assertEquals(listOf(Triple(0, 0, 5), Triple(next, 9, 13)), sink.markers)
+            assertEquals(2 * (next + tempo.playbackFrames(2 * samples.size + PicoAudio.GAP)), sink.audio.size())
+        }
+    }
+
+    @Test
     fun invalidBufferSizeFailsBeforeSendingAudio() {
         for (limit in listOf(0, 1)) {
             val sink = Sink(limit)

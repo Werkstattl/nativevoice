@@ -16,12 +16,12 @@ internal class SystemPcm(
     private val ranges: List<IntRange>
 ) {
     private val limit = minOf(callback.maxBufferSize, 8192).let { it - it % 2 }.also { check(it >= 2) }
-    private val silence = ByteArray(tempo.playbackFrames(PicoAudio.GAP) * 2)
+    private val silence = ByteArray(limit)
     private var frame = 0
     private var section = 0
     private var marked = -1
 
-    suspend fun append(samples: FloatArray, ready: Int, total: Int) {
+    suspend fun append(samples: FloatArray, ready: Int, total: Int, gapBefore: Int = PicoAudio.GAP) {
         val context = currentCoroutineContext()
         fun send(bytes: ByteArray, count: Int) {
             context.ensureActive()
@@ -35,7 +35,7 @@ internal class SystemPcm(
 
         check(total == ranges.size)
         if (frame > 0) {
-            var remaining = silence.size
+            var remaining = tempo.playbackFrames(gapBefore) * 2
             while (remaining > 0) {
                 val count = minOf(limit, remaining)
                 send(silence, count)

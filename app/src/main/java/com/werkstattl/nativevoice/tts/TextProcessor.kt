@@ -67,13 +67,16 @@ internal class TextProcessor(private val vocab: Map<Char, Long>) {
 
         // Split before pronunciation so even long articles can start after one short sentence.
         // Keep the second batch small too, as it has only the first sentence to catch up.
-        fun sections(text: String): List<String> = sections(text, null)
+        fun sections(text: String): List<String> = plan(text).map { it.text }
+
+        data class Section(val text: String, val breaksBefore: Int)
+        private val lineBreak = Regex("""\r\n|[\r\n\u0085\u2028\u2029]""")
 
         // Section boundaries fall between words. Walk the original UTF-16 spans in lockstep
         // so NFC composition, folded punctuation and collapsed whitespace never shift markers.
         fun sourceRanges(text: String): List<IntRange> = buildList {
             val words = Regex("""[^\p{Z}\p{C}\s]+""").findAll(text).iterator()
-            sections(text) { part, spoken ->
+            plan(text) { part, spoken ->
                 var word = words.next()
                 val start = word.range.first
                 repeat(part.count { it == ' ' }) { word = words.next() }
@@ -81,12 +84,39 @@ internal class TextProcessor(private val vocab: Map<Char, Long>) {
             }
         }
 
-        private fun sections(text: String, onPart: ((String, Boolean) -> Unit)?): List<String> {
-            val input = normalize(text)
-            val sections = mutableListOf<String>()
+        fun plan(text: String, onPart: ((String, Boolean) -> Unit)? = null): List<Section> {
+            val sections = mutableListOf<Section>()
+            var breaks = 0
+            var start = 0
+            fun addLine(end: Int) {
+                val input = normalize(text.substring(start, end))
+                splitLine(input, sections.size) { part, spoken ->
+                    if (spoken) {
+                        sections.add(Section(part, breaks))
+                        breaks = 0
+                    }
+                    onPart?.invoke(part, spoken)
+                }
+            }
+            // Count CRLF once, including blank lines containing horizontal whitespace.
+            for (match in lineBreak.findAll(text)) {
+                addLine(match.range.first)
+                if (sections.isNotEmpty()) {
+                    val count = if (match.value == "\u2029") 2 else 1
+                    breaks = (breaks + count).coerceAtMost(3)
+                }
+                start = match.range.last + 1
+            }
+            addLine(text.length)
+            require(sections.isNotEmpty()) { "Please enter text that can be spoken." }
+            return sections
+        }
+
+        private inline fun splitLine(input: String, previous: Int, onPart: (String, Boolean) -> Unit) {
+            var spokenCount = previous
             var start = 0
             while (start < input.length) {
-                val limit = start + if (sections.size < 2) START_CHARS else SECTION_CHARS
+                val limit = start + if (spokenCount < 2) START_CHARS else SECTION_CHARS
                 var end = start
                 var sentence = start
                 var clause = start
@@ -100,7 +130,7 @@ internal class TextProcessor(private val vocab: Map<Char, Long>) {
                         (word.endsWith('.') && !abbreviation.matches(word))
                     ) {
                         sentence = end
-                        if (sections.isEmpty()) break
+                        if (spokenCount == 0) break
                     } else if (word.isNotEmpty() && word.last() in ",;:—") {
                         clause = end
                     }
@@ -112,12 +142,10 @@ internal class TextProcessor(private val vocab: Map<Char, Long>) {
                 }
                 val section = input.substring(start, end)
                 val spoken = section.any { it.isLetterOrDigit() }
-                if (spoken) sections.add(section)
-                onPart?.invoke(section, spoken)
+                if (spoken) spokenCount++
+                onPart(section, spoken)
                 start = end + 1
             }
-            require(sections.isNotEmpty()) { "Please enter text that can be spoken." }
-            return sections
         }
 
         // Adapted from KittenML's phonemize_v1 and Misaki's EspeakG2P / EspeakFallback.

@@ -310,8 +310,8 @@ internal class ReadingSession private constructor(private val application: Appli
                         pending = recording
                         tts.generateSpeech(
                             text, settings.language, settings.voice, initialTempo.modelSpeed
-                        ) { samples, ready, total ->
-                            recording.append(samples, last = ready == total)
+                        ) { samples, ready, total, gapBefore ->
+                            recording.append(samples, last = ready == total, gapBefore = gapBefore)
                             if (ready < total) {
                                 withContext(Dispatchers.Main.immediate) {
                                     ensureActive()

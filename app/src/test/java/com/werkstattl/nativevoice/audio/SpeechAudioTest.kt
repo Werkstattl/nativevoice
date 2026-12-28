@@ -1,6 +1,7 @@
 package com.werkstattl.nativevoice.audio
 
 import com.werkstattl.nativevoice.tts.PicoAudio
+import com.werkstattl.nativevoice.tts.TextProcessor
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -57,6 +58,27 @@ class SpeechAudioTest {
             audio.append(floatArrayOf(0.75f), last = true)
             assertEquals(1, audio.read(0, block))
             assertEquals(0.75f, block.float, 0f)
+        }
+    }
+
+    @Test
+    fun wavReplacesBatchGapsWithTempoAwareLineAndParagraphPauses() {
+        val plan = TextProcessor.plan("\nTitel\r\nZeile\n \nAbsatz\n\n\n\nEnde\n")
+        for (rate in listOf(1f, 0.5f)) SpeechAudio(folder.root).use { audio ->
+            plan.forEachIndexed { index, part ->
+                audio.append(floatArrayOf(1f), last = index == plan.lastIndex,
+                    gapBefore = PicoAudio.gapFrames(part.breaksBefore, rate))
+            }
+            val bytes = ByteArrayOutputStream().also {
+                audio.writeWav(it, PicoAudio.SAMPLE_RATE, SpeechTempo(rate))
+            }.toByteArray()
+            val wav = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+            wav.position(44)
+            for (frames in listOf(0, 6000, 12000, 18000)) {
+                repeat((frames / rate).toInt()) { assertEquals(0, wav.short.toInt()) }
+                assertEquals(32767, wav.short.toInt())
+            }
+            assertFalse(wav.hasRemaining())
         }
     }
 

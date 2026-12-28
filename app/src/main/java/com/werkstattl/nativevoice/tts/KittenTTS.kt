@@ -52,16 +52,17 @@ internal class KittenTTS(context: Context) : AutoCloseable {
         language: TTSLanguage,
         voice: String,
         speed: Float,
-        onChunk: suspend (samples: FloatArray, sectionsReady: Int, totalSections: Int) -> Unit
+        onChunk: suspend (samples: FloatArray, sectionsReady: Int, totalSections: Int, gapBefore: Int) -> Unit
     ) {
         require(voice in language.voices) { "Select a voice for ${language.label}." }
         // Faster readings use normal articulation and are shortened after synthesis.
         require(speed in 0.5f..1f) { "Invalid synthesis speed" }
-        val sections = TextProcessor.sections(text)
+        val sections = TextProcessor.plan(text)
         currentCoroutineContext().ensureActive()
         val model = sessionFor(language)
         currentCoroutineContext().ensureActive()
-        phonemizer.phonemize(sections, language) { section, phones ->
+        var previousTail = 0
+        phonemizer.phonemize(sections.map { it.text }, language) { section, phones ->
             val chunks = processor.tokenize(phones)
             for ((index, tokens) in chunks.withIndex()) {
                 currentCoroutineContext().ensureActive()
@@ -69,7 +70,16 @@ internal class KittenTTS(context: Context) : AutoCloseable {
                 val audio = synthesize(model, tokens, style, speed, section == 0 && index == 0)
                 currentCoroutineContext().ensureActive()
                 val ready = if (index == chunks.lastIndex) section + 1 else section
-                onChunk(audio, ready, sections.size)
+                val breaks = if (index == 0) sections[section].breaksBefore else 0
+                val endsLine = index == chunks.lastIndex && (sections.getOrNull(section + 1)?.breaksBefore ?: 0) > 0
+                val batch = PicoAudio.lineEdges(audio, breaks > 0, endsLine)
+                val gap = when {
+                    section == 0 && index == 0 -> 0
+                    breaks == 0 -> PicoAudio.GAP
+                    else -> PicoAudio.gapFrames(breaks, speed) - previousTail - batch.lead
+                }
+                previousTail = batch.tail
+                onChunk(batch.samples, ready, sections.size, gap)
             }
         }
     }
@@ -146,6 +156,29 @@ internal object PicoAudio {
     const val SAMPLE_RATE = 24_000
     const val GAP = SAMPLE_RATE * 150 / 1000
 
+    // Replace the batch gap, don't add to it. Playback scales these source frames by
+    // speed / modelSpeed, including live tempo changes after synthesis.
+    fun gapFrames(breaks: Int, modelSpeed: Float): Int =
+        if (breaks == 0) GAP else (SAMPLE_RATE * 0.25f * breaks / modelSpeed).roundToInt()
+
+    data class Batch(val samples: FloatArray, val lead: Int, val tail: Int)
+
+    // Pico can leave hundreds of milliseconds of near-silence after a sentence. Count it
+    // toward authored pauses only. Protect 60 ms on each side for quiet consonants.
+    fun lineEdges(samples: FloatArray, trimStart: Boolean, trimEnd: Boolean): Batch {
+        val guard = SAMPLE_RATE * 60 / 1000
+        val threshold = 0.003f // about -50 dBFS
+        val first = if (trimStart) samples.indexOfFirst { kotlin.math.abs(it) >= threshold } else 0
+        val last = if (trimEnd) samples.indexOfLast { kotlin.math.abs(it) >= threshold } else samples.lastIndex
+        if (first < 0 || last < 0) return Batch(samples, 0, 0)
+        val start = (first - guard).coerceAtLeast(0)
+        val end = (last + guard).coerceAtMost(samples.lastIndex)
+        val kept = if (start == 0 && end == samples.lastIndex) samples else {
+            samples.copyOfRange(start, end + 1).also { fade(it, start > 0, end < samples.lastIndex) }
+        }
+        return Batch(kept, first - start, end - last)
+    }
+
     // KittenML's duration-based trimming leaves one frame on each side and a 5 ms fade.
     fun finish(wave: FloatArray, durations: LongArray, first: Boolean): FloatArray {
         check(wave.isNotEmpty() && durations.isNotEmpty()) { "Empty speech output" }
@@ -159,12 +192,16 @@ internal object PicoAudio {
             check(samples[i].isFinite()) { "Invalid speech output" }
             samples[i] = samples[i].coerceIn(-1f, 1f)
         }
-        val fade = minOf(120, samples.size / 8)
-        for (i in 0 until fade) {
-            val scale = i.toFloat() / (fade - 1).coerceAtLeast(1)
-            samples[i] *= scale
-            samples[samples.lastIndex - i] *= scale
-        }
+        fade(samples, true, true)
         return samples
+    }
+
+    private fun fade(samples: FloatArray, start: Boolean, end: Boolean) {
+        val length = minOf(120, samples.size / 8)
+        for (i in 0 until length) {
+            val scale = i.toFloat() / (length - 1).coerceAtLeast(1)
+            if (start) samples[i] *= scale
+            if (end) samples[samples.lastIndex - i] *= scale
+        }
     }
 }

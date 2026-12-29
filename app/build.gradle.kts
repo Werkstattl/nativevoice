@@ -30,8 +30,8 @@ android {
         applicationId = "com.werkstattl.englisay2"
         minSdk = 26
         targetSdk = 36
-        versionCode = 26
-        versionName = "1.1.9"
+        versionCode = 28
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

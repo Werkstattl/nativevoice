@@ -26,7 +26,7 @@ PocketAloud detects one language per passage. For short phrases or text in more 
 
 <b>Listen at your own pace</b>
 
-Automatic language detection also works when you type or paste text. Tap “Generate Speech” to listen. Adjust the speed from 0.5× to 2.5×. Keep listening while using other apps or with the screen locked. Pause, resume or skip 15 seconds from the media controls.
+Automatic language detection also works when you type or paste text. Tap “Generate Speech” to listen. Adjust the speed from 0.5× to 3×. Keep listening while using other apps or with the screen locked. Pause, resume or skip 15 seconds from the media controls.
 
 <b>History and favorites</b>
 
@@ -68,7 +68,7 @@ PocketAloud erkennt eine Sprache pro Text. Bei kurzen oder mehrsprachigen Texten
 
 <b>In deinem Tempo hören</b>
 
-Auch beim Tippen und Einfügen erkennt PocketAloud die Sprache automatisch. Tippe auf „Vorlesen“ und wähle ein Tempo zwischen 0,5× und 2,5×. Du kannst bei gesperrtem Bildschirm oder in einer anderen App weiterhören. Mit der Mediensteuerung pausierst du die Wiedergabe oder springst 15 Sekunden vor und zurück.
+Auch beim Tippen und Einfügen erkennt PocketAloud die Sprache automatisch. Tippe auf „Vorlesen“ und wähle ein Tempo zwischen 0,5× und 3×. Du kannst bei gesperrtem Bildschirm oder in einer anderen App weiterhören. Mit der Mediensteuerung pausierst du die Wiedergabe oder springst 15 Sekunden vor und zurück.
 
 <b>Verlauf und Favoriten</b>
 

@@ -239,8 +239,8 @@ class VoiceSelectionTest {
         compose.onNodeWithText("Anna").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Paul").performClick()
         compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
-            .performSemanticsAction(SemanticsActions.SetProgress) { it(2.5f) }
-        compose.runOnIdle { assertEquals(2.5f, vm.uiState.value.speed) }
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(3f) }
+        compose.runOnIdle { assertEquals(3f, vm.uiState.value.speed) }
         compose.onNodeWithText("Voice & options").performClick()
         compose.onNode(hasSetTextAction()).performTextReplacement("Guten Morgen!")
         compose.onNodeWithText("Generate Speech").performSemanticsAction(SemanticsActions.OnClick)
@@ -249,7 +249,7 @@ class VoiceSelectionTest {
         assertEquals("Paul", state.generationInfo?.voice)
         assertEquals(TTSLanguage.GERMAN, state.generationInfo?.language)
         assertEquals(24_000, state.sampleRate)
-        assertEquals(2.5f, state.generationInfo?.speed)
-        assertEquals(state.generatedAudio!!.size / 2.5, state.playbackDuration.toDouble(), 0.51)
+        assertEquals(3f, state.generationInfo?.speed)
+        assertEquals(state.generatedAudio!!.size / 3.0, state.playbackDuration.toDouble(), 0.51)
     }
 }

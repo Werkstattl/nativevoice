@@ -23,8 +23,12 @@ class SpeechTempoTest {
         assertEquals(1f, SpeechTempo(1f).factor)
         assertEquals(1f, SpeechTempo(2.5f).modelSpeed)
         assertEquals(2.5f, SpeechTempo(2.5f).factor)
-        assertEquals(39, SpeechTempo.STEPS)
-        assertEquals(2.5f, SpeechTempo.valid(3f))
+        assertEquals(3f, SpeechTempo.valid(3f))
+        assertEquals(3f, SpeechTempo.valid(4f))
+        assertEquals(1f, SpeechTempo(3f).modelSpeed)
+        assertEquals(3f, SpeechTempo(3f).factor)
+        assertEquals(0.05f, (SpeechTempo.RANGE.endInclusive - SpeechTempo.RANGE.start) /
+            (SpeechTempo.STEPS + 1), 0.00001f)
         assertEquals(0.5f, SpeechTempo.valid(-1f))
         assertEquals(1f, SpeechTempo.valid(Float.NaN))
     }
@@ -56,7 +60,7 @@ class SpeechTempoTest {
         SpeechAudio(folder.root).use { audio ->
             val tone = FloatArray(2 * rate) { sin(2 * PI * 200 * it / rate).toFloat() * 0.6f }
             audio.append(tone, last = true)
-            for (speed in listOf(0.5f, 1.05f, 1.5f, 2f, 2.5f)) {
+            for (speed in listOf(0.5f, 1.05f, 1.5f, 2f, 2.5f, 2.95f, 3f)) {
                 val tempo = SpeechTempo().copy(speed = speed)
                 val out = ByteArrayOutputStream()
                 audio.writeWav(out, rate, tempo)

@@ -62,7 +62,7 @@ class SystemPcmTest {
     fun paragraphPauseMovesTheMarkerOnceEvenWhenTheSectionHasTwoBatches() = runBlocking {
         val text = "Titel\r\n\r\nText"
         val samples = FloatArray(PicoAudio.SAMPLE_RATE) { 0.25f }
-        for (speed in listOf(0.5f, 1f, 2f, 2.5f)) {
+        for (speed in listOf(0.5f, 1f, 2f, 2.5f, 3f)) {
             val sink = Sink(101)
             val tempo = SpeechTempo(speed)
             val pcm = SystemPcm(sink, tempo, TextProcessor.sourceRanges(text))

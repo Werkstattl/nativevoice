@@ -35,6 +35,25 @@ class ReadingSpeedTest {
     }
 
     @Test
+    fun tripleSpeedWorksForFreshReadingsReplaysAndLiveChanges() {
+        val state = TTSUiState().withSpeed(3f)
+        assertEquals(3f, state.controlSpeed)
+        assertEquals(SpeechTempo(3f), state.generationTempo(null, null))
+        assertEquals(SpeechTempo(3f), TTSUiState().generationTempo("Saved text", 3f))
+        SpeechAudio(folder.root).use { audio ->
+            audio.append(FloatArray(240_000), last = true)
+            val slow = TTSUiState(generatedAudio = audio, tempo = SpeechTempo(0.5f),
+                playbackPosition = 120_000, playbackDuration = audio.size)
+            val fast = slow.withSpeed(3f)
+            assertSame(audio, fast.generatedAudio)
+            assertEquals(6f, fast.tempo.factor)
+            assertEquals(20_000, fast.playbackPosition)
+            assertEquals(40_000, fast.playbackDuration)
+            assertEquals(slow.playbackPosition, fast.withSpeed(0.5f).playbackPosition)
+        }
+    }
+
+    @Test
     fun pendingReplayUsesSavedRateWithoutChangingDefaultsAndRetainsItsSourceSpeed() {
         val pending = TTSUiState(speed = 1.5f, isGenerating = true, tempo = SpeechTempo(0.75f))
         assertEquals(1.5f, pending.speed)

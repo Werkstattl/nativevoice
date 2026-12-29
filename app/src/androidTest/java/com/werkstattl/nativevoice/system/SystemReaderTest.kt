@@ -43,7 +43,7 @@ class SystemReaderTest {
             val voice = tts.voices.single { it.name == "de-DE-Mia" }
             assertFalse(voice.isNetworkConnectionRequired)
             assertEquals(TextToSpeech.SUCCESS, tts.setVoice(voice))
-            assertEquals(TextToSpeech.SUCCESS, tts.setSpeechRate(2.5f))
+            assertEquals(TextToSpeech.SUCCESS, tts.setSpeechRate(3f))
             val completed = CompletableDeferred<Boolean>()
             tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(id: String) = Unit

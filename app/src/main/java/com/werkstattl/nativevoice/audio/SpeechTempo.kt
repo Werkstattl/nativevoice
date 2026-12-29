@@ -34,8 +34,8 @@ data class SpeechTempo(val speed: Float = 1f, val modelSpeed: Float = speed.coer
     }
 
     companion object {
-        val RANGE = 0.5f..2.5f
-        const val STEPS = 39 // 0.05 increments, excluding the two endpoints
+        val RANGE = 0.5f..3f
+        const val STEPS = 49 // 0.05 increments, excluding the two endpoints
 
         fun valid(value: Float) = if (value.isFinite()) value.coerceIn(RANGE) else 1f
     }

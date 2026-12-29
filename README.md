@@ -18,7 +18,7 @@ Select a paragraph in your browser, share it with PocketAloud and lock your scre
 
 - **Read a passage.** Select text in your browser and choose **Share → PocketAloud**. Send the passage itself, not just the URL. Sharing a passage replaces the current draft.
 - **Listen in an e-book reader (beta).** Open PocketAloud once and accept the terms. Under **Voice & options → Use in other apps (beta)**, choose PocketAloud as the preferred Android text-to-speech engine. Start reading aloud in a compatible reader. The reader supplies the text and controls playback. PocketAloud does not import EPUBs or add reader text to its history.
-- **Choose a voice.** Use automatic language detection or pick a language and voice. Adjust the speed from 0.5× to 2.5×, even during playback. You can listen with the screen locked.
+- **Choose a voice.** Use automatic language detection or pick a language and voice. Adjust the speed from 0.5× to 3×, even during playback. You can listen with the screen locked.
 
 English (US), German, Spanish, French, Italian, Brazilian Portuguese, Russian and Hindi are supported. See the [complete voice list](docs/USAGE.md#voices).
 

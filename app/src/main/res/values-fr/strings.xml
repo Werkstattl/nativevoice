@@ -25,6 +25,7 @@
     <string name="auto_hint">Fonctionne hors ligne. Choisissez une langue pour la garder.</string>
     <string name="voice">Voix</string>
     <string name="speed">Vitesse</string>
+    <string name="speed_with_wpm">%1$.2f× · %2$d mots/min</string>
     <string name="system_tts_settings">Dans d’autres applications</string>
     <string name="system_tts_hint">Dans les paramètres de synthèse vocale d’Android, choisissez PocketAloud comme moteur préféré. Les textes lus ainsi ne figurent pas dans l’historique de PocketAloud.</string>
     <string name="system_tts_manual">Recherchez « Synthèse vocale » dans les paramètres d’Android.</string>

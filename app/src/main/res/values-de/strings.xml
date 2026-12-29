@@ -25,6 +25,7 @@
     <string name="auto_hint">Funktioniert offline. Wähle eine Sprache, um sie fest einzustellen.</string>
     <string name="voice">Stimme</string>
     <string name="speed">Tempo</string>
+    <string name="speed_with_wpm">%1$.2f× · %2$d WPM</string>
     <string name="system_tts_settings">In anderen Apps nutzen</string>
     <string name="system_tts_hint">Wähle in den Android-Einstellungen für die Sprachausgabe PocketAloud als bevorzugte Engine. So vorgelesene Texte erscheinen nicht im PocketAloud-Verlauf.</string>
     <string name="system_tts_manual">Suche in den Android-Einstellungen nach „Sprachausgabe“.</string>

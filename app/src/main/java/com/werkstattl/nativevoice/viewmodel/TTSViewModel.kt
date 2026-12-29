@@ -12,6 +12,8 @@ import com.werkstattl.nativevoice.billing.PremiumPlan
 import com.werkstattl.nativevoice.model.TTSLanguage
 import com.werkstattl.nativevoice.tts.PicoAudio
 import java.io.File
+import java.util.regex.Pattern
+import kotlin.math.roundToInt
 
 class TTSViewModel(application: Application) : AndroidViewModel(application) {
     private val session = ReadingSession.attach(application)
@@ -116,5 +118,20 @@ data class GenerationInfo(
     val language: TTSLanguage,
     val audioDuration: Float,
     val generationTime: Float,
-    val sampleRate: Int
-)
+    val sampleRate: Int,
+    val wordCount: Int = 0
+) {
+    // audioDuration includes pauses and already reflects the current playback speed.
+    val wordsPerMinute: Int?
+        get() = if (wordCount > 0 && audioDuration > 0f) (wordCount * 60.0 / audioDuration).roundToInt() else null
+}
+
+// Keep contractions, hyphenated words and decimal numbers together across locales.
+private val wordPattern = Pattern.compile("""[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}'’‐‑-]|(?<=\p{N})[.,](?=\p{N}))*+""")
+
+internal fun countWords(text: String): Int {
+    val words = wordPattern.matcher(text)
+    var count = 0
+    while (words.find()) count++
+    return count
+}

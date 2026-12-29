@@ -12,12 +12,29 @@ class ReadingSpeedTest {
     @get:Rule val folder = TemporaryFolder()
 
     @Test
+    fun countsWordsAcrossLanguagesButNotPunctuationOrEmoji() {
+        assertEquals(0, countWords(" … !!! — 😀 \n"))
+        assertEquals(5, countWords("Guten\tMorgen!\r\n\nEin E-Book für…"))
+        assertEquals(4, countWords("Don't stop. L’été coûte"))
+        assertEquals(4, countWords("Привет,мир! नमस्ते दुनिया"))
+        assertEquals(3, countWords("Cafe\u0301\u00a03,14 2.5"))
+    }
+
+    @Test
+    fun wpmUsesUnroundedAudioSecondsAndSkipsMissingData() {
+        val info = GenerationInfo(1f, "Anna", TTSLanguage.GERMAN, 1.24f, 4f, 24_000, wordCount = 3)
+        assertEquals(145, info.wordsPerMinute)
+        assertNull(info.copy(audioDuration = 0f).wordsPerMinute)
+        assertNull(info.copy(wordCount = 0).wordsPerMinute)
+    }
+
+    @Test
     fun liveChangeReusesTheRecordingAndMovesAllTimesTogether() {
         SpeechAudio(folder.root).use { audio ->
             audio.append(FloatArray(240_000), last = true)
             val state = TTSUiState(
                 generatedAudio = audio, playbackPosition = 120_000, playbackDuration = audio.size,
-                generationInfo = GenerationInfo(1f, "Anna", TTSLanguage.GERMAN, 10f, 3f, 24_000)
+                generationInfo = GenerationInfo(1f, "Anna", TTSLanguage.GERMAN, 10f, 3f, 24_000, wordCount = 30)
             )
             val fast = state.withSpeed(2.5f)
             assertSame(audio, fast.generatedAudio)
@@ -25,6 +42,11 @@ class ReadingSpeedTest {
             assertEquals(96_000, fast.playbackDuration)
             assertEquals(2.5f, fast.generationInfo?.speed)
             assertEquals(4f, fast.generationInfo?.audioDuration)
+            assertEquals(180, state.generationInfo?.wordsPerMinute)
+            assertEquals(450, fast.generationInfo?.wordsPerMinute)
+            assertEquals(540, fast.withSpeed(3f).generationInfo?.wordsPerMinute)
+            val draft = fast.copy(editedSinceReading = true, inputText = "Another draft")
+            assertEquals(450, draft.withSpeed(1f).generationInfo?.wordsPerMinute)
             assertFalse(fast.isPlaying)
             assertFalse(fast.editedSinceReading)
             val playing = fast.copy(isPlaying = true).withSpeed(1f)

@@ -250,6 +250,10 @@ class VoiceSelectionTest {
         assertEquals(TTSLanguage.GERMAN, state.generationInfo?.language)
         assertEquals(24_000, state.sampleRate)
         assertEquals(3f, state.generationInfo?.speed)
+        val info = requireNotNull(state.generationInfo)
+        assertEquals(2, info.wordCount)
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        compose.onNodeWithText(context.getString(R.string.speed_with_wpm, 3f, info.wordsPerMinute)).assertExists()
         assertEquals(state.generatedAudio!!.size / 3.0, state.playbackDuration.toDouble(), 0.51)
     }
 }

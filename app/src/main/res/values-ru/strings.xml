@@ -25,6 +25,7 @@
     <string name="auto_hint">Работает без интернета. Выберите язык, чтобы закрепить его.</string>
     <string name="voice">Голос</string>
     <string name="speed">Скорость</string>
+    <string name="speed_with_wpm">%1$.2f× · %2$d сл/мин</string>
     <string name="system_tts_settings">В других приложениях</string>
     <string name="system_tts_hint">В настройках синтеза речи Android выберите PocketAloud как предпочитаемый синтезатор. Озвученные таким способом тексты не попадают в историю PocketAloud.</string>
     <string name="system_tts_manual">Найдите «Синтез речи» в настройках Android.</string>

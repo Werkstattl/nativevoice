@@ -322,14 +322,17 @@ internal class ReadingSession private constructor(private val application: Appli
                         recording
                     }
                 }
+                val generationTime = (SystemClock.elapsedRealtime() - startTime) / 1000f
+                val wordCount = withContext(Dispatchers.Default) { countWords(text) }
                 val tempo = _uiState.value.tempo
                 val info = GenerationInfo(
                     speed = tempo.speed,
                     voice = settings.voice,
                     language = settings.language,
                     audioDuration = tempo.playbackFrames(audio.size).toFloat() / PicoAudio.SAMPLE_RATE,
-                    generationTime = (SystemClock.elapsedRealtime() - startTime) / 1000f,
-                    sampleRate = PicoAudio.SAMPLE_RATE
+                    generationTime = generationTime,
+                    sampleRate = PicoAudio.SAMPLE_RATE,
+                    wordCount = wordCount
                 )
                 publishAudio(audio, info = info)
                 pending = null

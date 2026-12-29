@@ -911,7 +911,10 @@ fun TTSScreen(
 
                     DetailRow(stringResource(R.string.language), info.language.label)
                     DetailRow(stringResource(R.string.voice), info.voice)
-                    DetailRow(stringResource(R.string.speed), "%.2f×".format(locale, info.speed))
+                    val speedDetail = info.wordsPerMinute?.let { wpm ->
+                        stringResource(R.string.speed_with_wpm, info.speed, wpm)
+                    } ?: "%.2f×".format(locale, info.speed)
+                    DetailRow(stringResource(R.string.speed), speedDetail)
                     DetailRow(stringResource(R.string.duration), "%.1f s".format(locale, info.audioDuration))
                     DetailRow(stringResource(R.string.gen_time), "%.1f s".format(locale, info.generationTime))
                     DetailRow(stringResource(R.string.sample_rate), "${info.sampleRate / 1000} kHz")

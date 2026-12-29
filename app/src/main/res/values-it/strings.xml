@@ -25,7 +25,7 @@
     <string name="auto_hint">Funziona offline. Scegli una lingua per mantenerla fissa.</string>
     <string name="voice">Voce</string>
     <string name="speed">Velocità</string>
-    <string name="system_tts_settings">Usa in altre app (beta)</string>
+    <string name="system_tts_settings">Usa in altre app</string>
     <string name="system_tts_hint">Nelle impostazioni di sintesi vocale di Android, scegli PocketAloud come motore preferito. I testi letti così non compaiono nella cronologia di PocketAloud.</string>
     <string name="system_tts_manual">Cerca “Sintesi vocale” nelle impostazioni di Android.</string>
     <string name="generate">Leggi ad alta voce</string>

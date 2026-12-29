@@ -29,10 +29,10 @@ To listen from a browser or another Android app, select a passage and choose **S
 
 An unconfigured language uses its first speaker. Upgrades keep the saved text, speed and any supported language as the fallback. Pico supports 8 of the previous 31 languages. If the saved language is unavailable, the fallback is English. Old voice IDs fall back to the first voice in the current language. Pico has no denoising-step or seed input.
 
-## Use PocketAloud in a reader (free beta)
+## Use PocketAloud in a reader (free)
 
 1. Open PocketAloud once and accept the terms before using speech in another app.
-2. Expand **Voice & options → Use in other apps (beta)**. In Android's text-to-speech settings choose **PocketAloud** as the preferred engine. If the shortcut is unavailable, search Settings for “Text-to-speech”. You can switch back there at any time.
+2. Expand **Voice & options → Use in other apps**. In Android's text-to-speech settings choose **PocketAloud** as the preferred engine. If the shortcut is unavailable, search Settings for “Text-to-speech”. You can switch back there at any time.
 3. In a reader that supports Android TTS, select a supported book language and start reading aloud. Some readers let you select an engine and speaker directly, without changing your device default. A language-only selection uses the speaker saved for that language in PocketAloud. Reselect the language if the reader cached a previous choice.
 
 The reader supplies each passage and controls playback, queueing and speed (limited here to 0.5×–3×). The app's speed slider and language detection are separate. The engine reports section ranges for highlighting, not individual word timings. Pitch adjustment isn't supported. Reader support and uninterrupted playback at high speeds depend on the app and device. This is not an EPUB importer.

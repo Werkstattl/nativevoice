@@ -25,7 +25,7 @@
     <string name="auto_hint">Funciona sin conexión. Elige un idioma para fijarlo.</string>
     <string name="voice">Voz</string>
     <string name="speed">Velocidad</string>
-    <string name="system_tts_settings">Usar en otras apps (beta)</string>
+    <string name="system_tts_settings">Usar en otras apps</string>
     <string name="system_tts_hint">En los ajustes de texto a voz de Android, elige PocketAloud como motor preferido. Los textos leídos así no aparecen en el historial de PocketAloud.</string>
     <string name="system_tts_manual">Busca «Texto a voz» en los ajustes de Android.</string>
     <string name="generate">Leer en voz alta</string>

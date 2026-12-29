@@ -25,7 +25,7 @@
     <string name="auto_hint">यह ऑफ़लाइन काम करता है। एक ही भाषा रखने के लिए उसे चुनें।</string>
     <string name="voice">आवाज़</string>
     <string name="speed">गति</string>
-    <string name="system_tts_settings">दूसरे ऐप्लिकेशन में इस्तेमाल करें (बीटा)</string>
+    <string name="system_tts_settings">दूसरे ऐप्लिकेशन में इस्तेमाल करें</string>
     <string name="system_tts_hint">Android की टेक्स्ट-टू-स्पीच सेटिंग में PocketAloud को अपना पसंदीदा इंजन चुनें। इस तरह पढ़ा गया टेक्स्ट PocketAloud के इतिहास में नहीं दिखता।</string>
     <string name="system_tts_manual">Android की सेटिंग में “टेक्स्ट-टू-स्पीच” खोजें।</string>
     <string name="generate">ज़ोर से पढ़ें</string>

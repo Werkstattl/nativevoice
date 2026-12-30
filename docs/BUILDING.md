@@ -15,6 +15,8 @@ The first build needs internet access on the build machine. [The asset task](../
 
 ## Local release builds
 
+Install Android NDK r28c (`ndk;28.2.13676358`) in the SDK before building a release. Gradle uses its LLVM tools to separate native debug information from the installed binaries. No native compilation is needed for an ordinary release.
+
 Debug builds and tests require no release key. Without a local `keystore.properties`, release builds are unsigned. To sign your own build, keep the keystore outside this checkout and create an untracked `keystore.properties` in the repository root. Set `storeFile` to an absolute path, and provide `storePassword`, `keyAlias` and `keyPassword` locally. Never share that file, the keystore or signed release artifacts in a pull request.
 
 ```sh
@@ -23,6 +25,8 @@ bundletool validate --bundle=app/build/outputs/bundle/release/app-release.aab
 ```
 
 Release builds use R8 to optimize code and resources. The [ONNX Runtime rules](../app/src/release/keepRules/onnxruntime.keep) preserve its JNI entry points. Gradle writes `app/build/outputs/mapping/release/mapping.txt` and embeds it in the AAB for Google Play. Keep a copy with the exact bundle for each version code to decode crash reports later.
+
+`bundleRelease` runs `verifyReleaseNativeSymbols` on the finished AAB. For both ARM ABIs it checks matching ELF build IDs and separate symbol tables for the pronunciation filter and ONNX Runtime JNI bridge, plus source and line information for the filter. Play reads the symbols from the bundle metadata; no separate upload is needed. Archive `app/build/outputs/verified-symbols/release/native-debug-symbols.zip` with that exact AAB and mapping. Do not distribute a bundle if verification fails. Pre-stripped dependencies such as the ONNX Runtime core cannot gain debug information from this step.
 
 ## Instrumentation tests
 
@@ -57,4 +61,4 @@ sh app/src/main/assets/licenses/phonemizer/build.sh app/src/main \
   app/build/generated/speechAssets/licenses/phonemizer/espeak-ng-1.52.0.tgz
 ```
 
-The native executables use Android's library naming convention so the package manager extracts them to the read-only native library directory. Keep legacy native packaging enabled for both APK and bundle installs. The filter uses UTF-8 over standard input and output. Only its dictionary data is unpacked to private app storage.
+Keep the checked-in `jniLibs` executables **unstripped** so Gradle can extract their symbols. The native executables use Android's library naming convention so the package manager extracts them to the read-only native library directory. Keep legacy native packaging enabled for both APK and bundle installs. The filter uses UTF-8 over standard input and output. Only its dictionary data is unpacked to private app storage.

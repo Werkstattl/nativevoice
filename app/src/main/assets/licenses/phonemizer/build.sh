@@ -30,7 +30,7 @@ for abi in arm64-v8a armeabi-v7a; do
     cmake -S espeak-ng -B "$abi" -DCMAKE_BUILD_TYPE=MinSizeRel \
         -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
         -DANDROID_ABI="$abi" -DANDROID_PLATFORM=android-26 \
-        -DCMAKE_EXE_LINKER_FLAGS="-s -Wl,-z,max-page-size=16384"
+        -DCMAKE_EXE_LINKER_FLAGS="-Wl,-z,max-page-size=16384"
     cmake --build "$abi" -j 4 --target ipa
     mkdir -p "$out/jniLibs/$abi"
     # Android extracts executables from the APK's lib directory only with this name pattern.

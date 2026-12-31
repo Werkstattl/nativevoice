@@ -89,7 +89,7 @@
     <string name="premium_unlocked">Premium चालू हो गया।</string>
     <string name="purchase_unconfirmed">Google Play से खरीदारी की पुष्टि नहीं हो सकी।</string>
     <string name="unlock">Premium चालू करें</string>
-    <string name="premium_description">Premium से ऑडियो को 24 kHz की WAV फ़ाइल के तौर पर डाउनलोड फ़ोल्डर में सेव करें या सीधे किसी दूसरे ऐप में शेयर करें। आवाज़ बनाना और सुनना मुफ़्त है।</string>
+    <string name="premium_description">Premium ऐप की सभी रिकॉर्डिंग पर लागू होता है। हर डाउनलोड के लिए अलग से पैसे नहीं देने पड़ते। जितनी चाहें उतनी 24 kHz की WAV फ़ाइलें सेव या शेयर करें। ऑडियो बनाना और सुनना मुफ़्त है।</string>
     <string name="verification_failed">Google Play खरीदारी की पुष्टि नहीं कर सका। अगर आपके पास Premium है, तो कनेक्शन जाँचकर ऐप दोबारा खोलें।</string>
     <string name="loading_offers">Google Play से विकल्प लोड हो रहे हैं…</string>
     <string name="no_offers">Premium के ऑफ़र उपलब्ध नहीं हैं। Google Play जाँचकर ऐप फिर से खोलें।</string>

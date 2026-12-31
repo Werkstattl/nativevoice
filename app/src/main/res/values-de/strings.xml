@@ -89,7 +89,7 @@
     <string name="premium_unlocked">Premium freigeschaltet.</string>
     <string name="purchase_unconfirmed">Kaufbestätigung über Google Play fehlgeschlagen.</string>
     <string name="unlock">Premium freischalten</string>
-    <string name="premium_description">Mit Premium kannst du die Aufnahme als WAV-Datei mit 24 kHz in Downloads speichern oder direkt mit einer anderen App teilen. Vorlesen und Anhören sind kostenlos.</string>
+    <string name="premium_description">Premium gilt für alle Aufnahmen in der App. Du zahlst nicht pro Download. Speichere oder teile beliebig viele WAV-Dateien mit 24 kHz. Vorlesen und Anhören bleiben kostenlos.</string>
     <string name="verification_failed">Google Play konnte deine Käufe nicht prüfen. Wenn du bereits Premium hast, prüfe die Verbindung und öffne die App erneut.</string>
     <string name="loading_offers">Angebote von Google Play werden geladen…</string>
     <string name="no_offers">Premium-Angebote sind nicht verfügbar. Prüfe Google Play und öffne die App erneut.</string>

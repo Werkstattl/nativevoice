@@ -89,7 +89,7 @@
     <string name="premium_unlocked">Premium activado.</string>
     <string name="purchase_unconfirmed">No se pudo confirmar la compra con Google Play.</string>
     <string name="unlock">Activar Premium</string>
-    <string name="premium_description">Con Premium puedes guardar el audio como archivo WAV de 24 kHz en Descargas o compartirlo directamente con otra aplicación. Generar y escuchar audio es gratis.</string>
+    <string name="premium_description">Premium cubre todas las grabaciones de la app. No pagas por descarga. Guarda o comparte tantos archivos WAV de 24 kHz como quieras. Generar y escuchar audio sigue siendo gratis.</string>
     <string name="verification_failed">Google Play no pudo verificar tus compras. Si ya tienes Premium, comprueba tu conexión y vuelve a abrir la aplicación.</string>
     <string name="loading_offers">Cargando opciones de Google Play…</string>
     <string name="no_offers">Las ofertas de Premium no están disponibles. Comprueba Google Play y vuelve a abrir la aplicación.</string>

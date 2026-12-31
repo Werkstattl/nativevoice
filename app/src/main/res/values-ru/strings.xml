@@ -89,7 +89,7 @@
     <string name="premium_unlocked">Premium активирован.</string>
     <string name="purchase_unconfirmed">Не удалось подтвердить покупку в Google Play.</string>
     <string name="unlock">Активировать Premium</string>
-    <string name="premium_description">С Premium можно сохранить запись в формате WAV 24 кГц в папку загрузок или сразу поделиться ею через другое приложение. Озвучивание и прослушивание бесплатны.</string>
+    <string name="premium_description">Premium распространяется на все записи в приложении. За каждое скачивание платить не нужно. Сохраняйте сколько угодно файлов WAV с частотой 24 кГц или делитесь ими. Озвучивание и прослушивание бесплатны.</string>
     <string name="verification_failed">Google Play не удалось проверить покупки. Если у вас уже есть Premium, проверьте соединение и снова откройте приложение.</string>
     <string name="loading_offers">Загрузка предложений Google Play…</string>
     <string name="no_offers">Предложения Premium недоступны. Проверьте Google Play и снова откройте приложение.</string>

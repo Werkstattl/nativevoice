@@ -93,7 +93,7 @@
     <string name="premium_unlocked">Premium unlocked.</string>
     <string name="purchase_unconfirmed">Couldn’t confirm the purchase with Google Play.</string>
     <string name="unlock">Unlock Premium</string>
-    <string name="premium_description">With Premium, save a 24 kHz WAV file to Downloads or share it directly with another app. Generating and listening are free.</string>
+    <string name="premium_description">Premium covers all recordings in the app. No per-download fees. Save or share as many 24 kHz WAV files as you like. Generating and listening are free.</string>
     <string name="verification_failed">Google Play could not verify your purchases. If you already have Premium, check your connection and reopen the app.</string>
     <string name="loading_offers">Loading options from Google Play…</string>
     <string name="no_offers">Premium offers are unavailable. Check Google Play and reopen the app.</string>
